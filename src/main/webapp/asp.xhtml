@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Aspirante UD</title>
+	<h:outputStylesheet library="css" name="estilos.css" />
+</h:head>
+<h:body>
+	<h:form>
+	<h:messages globalOnly="true" styleClass="error" />
+	
+		<h2>Datos del Aspirante</h2>
+		<h:outputLabel for="id_p" value="No. Identificación:" />
+		<h:inputText id="id_p" value="#{asp.dto.id_p}" required="true" />
+
+		<br />
+		<br />
+		<h:outputLabel for="nombres" value="Nombres:" />
+		<h:inputText id="nombres" value="#{asp.dto.nombres}" required="true" />
+
+		<br />
+		<br />
+		<h:outputLabel for="apellidos" value="Apellidos:" />
+		<h:inputText id="apellidos" value="#{asp.dto.apellidos}"
+			required="true" />
+		<br />
+		<br />
+		<h:outputLabel for="telefono" value="Teléfono:" />
+		<h:inputText id="telefono" value="#{asp.dto.telefono}" required="true" />
+		<br />
+		<br />
+		<h:outputLabel for="correo" value="Correo:" />
+		<h:inputText id="correo" value="#{asp.dto.correo}" required="true" />
+		<br />
+		<br />
+		<h:outputLabel for="pro_aca" value="Programa Academico: " />
+		<h:selectOneMenu id="pro_aca" value="#{asp.dto.pro_acad.cod}"
+			required="true">
+			<f:selectItem itemValue="-1" itemLabel="-- seleccione --"
+				noSelectionOption="true" />
+			<f:selectItems value="#{asp.listaPa}" var="p"
+				itemValue="#{asp.listaPa.indexOf(p)}" itemLabel="#{p.nombre_prog}" />
+		</h:selectOneMenu>
+		<br />
+		<br />
+
+		<h:commandButton value="Registrar" action="#{asp.registrar}">
+			<f:ajax execute="@form" render="@form" />
+		</h:commandButton>
+		<br />
+		<br />
+
+		<h:panelGroup rendered="#{!asp.listaAs.isEmpty()}">
+			<h3>Aspirantes registrados</h3>
+
+			<h:dataTable value="#{asp.listaAs}" var="aspirante" border="1"
+				style="width:80%">
+
+				<h:column>
+					<f:facet name="header">N°.</f:facet>
+					<h:outputText value="#{asp.listaAs.indexOf(aspirante) + 1}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Identificacion </f:facet>
+					<h:outputText value="#{aspirante.id_p}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Fecha Registro </f:facet>
+					<h:outputText value="#{aspirante.fecha_reg}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Nombres </f:facet>
+					<h:outputText value="#{aspirante.nombres}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Apellidos </f:facet>
+					<h:outputText value="#{aspirante.apellidos}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Teléfono</f:facet>
+					<h:outputText value="#{aspirante.telefono}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Correo </f:facet>
+					<h:outputText value="#{aspirante.correo}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Programa academico </f:facet>
+					<h:outputText value="#{aspirante.pro_acad}" />
+				</h:column>
+
+			</h:dataTable>
+
+		</h:panelGroup>
+
+	</h:form>
+	<footer> 
+		<a href="index.xhtml">Inicio</a>
+		<br/><br/><br/><br/>
+		<h4>Est. Juan Pablo Vergara Pinillos - Jpvergarap@udistrital.edu.co - 2026 - Programación</h4>
+	</footer>
+
+</h:body>
+</html>

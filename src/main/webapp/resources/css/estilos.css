@@ -1,0 +1,429 @@
+/* ============================================
+   ASPIRANTE UD - Estilos principales
+   Universidad Distrital Francisco José de Caldas
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Variables ── */
+:root {
+  --verde:       #1a6b3c;
+  --verde-claro: #2e9e5b;
+  --verde-suave: #e8f5ee;
+  --dorado:      #c8a84b;
+  --dorado-claro:#f0e0a0;
+  --blanco:      #ffffff;
+  --gris-claro:  #f4f6f4;
+  --gris-texto:  #4a5568;
+  --sombra:      0 4px 24px rgba(26,107,60,0.10);
+  --radio:       12px;
+  --transicion:  all 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Reset y base ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  background: var(--gris-claro);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(26,107,60,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(200,168,75,0.07) 0%, transparent 60%);
+  min-height: 100vh;
+  color: var(--gris-texto);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══════════════════════════════════════════
+   INDEX - Hero y tarjetas
+   ══════════════════════════════════════════ */
+
+.index-hero {
+  background: linear-gradient(135deg, var(--verde) 60%, var(--verde-claro));
+  color: var(--blanco);
+  text-align: center;
+  padding: 64px 24px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.index-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 80% 20%, rgba(200,168,75,0.18) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.index-logo {
+  display: inline-block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--dorado-claro);
+  border: 3px solid var(--dorado);
+  border-radius: 50%;
+  width: 72px;
+  height: 72px;
+  line-height: 66px;
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+
+.index-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--blanco);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.index-subtitulo {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.70);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.index-contenedor {
+  max-width: 640px;
+  margin: 48px auto 32px;
+  padding: 0 20px;
+  animation: slideUp 0.5s ease both;
+}
+
+.index-seccion {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--verde);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--verde-suave);
+}
+
+.index-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.index-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 22px 24px;
+  text-decoration: none;
+  color: var(--gris-texto);
+  box-shadow: var(--sombra);
+  border-left: 5px solid var(--verde);
+  transition: var(--transicion);
+}
+
+.index-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 8px 28px rgba(26,107,60,0.16);
+  border-left-color: var(--dorado);
+}
+
+.index-card-icono {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.index-card-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.index-card-texto strong {
+  font-size: 1.05rem;
+  color: var(--verde);
+  font-weight: 500;
+}
+
+.index-card-texto small {
+  font-size: 0.82rem;
+  color: #8aa89a;
+}
+
+.index-card-flecha {
+  font-size: 1.4rem;
+  color: var(--verde-claro);
+  transition: var(--transicion);
+}
+
+.index-card:hover .index-card-flecha {
+  color: var(--dorado);
+  transform: translateX(4px);
+}
+
+/* ══════════════════════════════════════════
+   ASP - Formulario
+   ══════════════════════════════════════════ */
+
+/* ── Encabezado de página ── */
+body::before {
+  content: "Universidad Distrital · Registro de Aspirantes";
+  display: block;
+  background: linear-gradient(135deg, var(--verde) 60%, var(--verde-claro));
+  color: var(--dorado-claro);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  padding: 14px 0;
+  text-transform: uppercase;
+}
+
+/* ── Formulario principal ── */
+form {
+  max-width: 960px;
+  margin: 48px auto 32px;
+  background: var(--blanco);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  padding: 48px 52px 40px;
+  border-top: 5px solid var(--verde);
+  animation: slideUp 0.5s ease both;
+  overflow-x: hidden;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Título ── */
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--verde);
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--verde-suave);
+  letter-spacing: -0.01em;
+}
+
+/* ── Labels ── */
+label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin-bottom: 6px;
+}
+
+/* ── Inputs de texto ── */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"] {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid #d1e8da;
+  border-radius: var(--radio);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.97rem;
+  color: #2d3748;
+  background: var(--gris-claro);
+  transition: var(--transicion);
+  outline: none;
+  margin-bottom: 20px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus {
+  border-color: var(--verde-claro);
+  background: var(--blanco);
+  box-shadow: 0 0 0 3px rgba(46,158,91,0.13);
+}
+
+/* ── Select / Combobox ── */
+select {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid #d1e8da;
+  border-radius: var(--radio);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.97rem;
+  color: #2d3748;
+  background: var(--gris-claro);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a6b3c' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+  transition: var(--transicion);
+  outline: none;
+  margin-bottom: 20px;
+}
+
+select:focus {
+  border-color: var(--verde-claro);
+  background-color: var(--blanco);
+  box-shadow: 0 0 0 3px rgba(46,158,91,0.13);
+}
+
+/* ── Botón Registrar ── */
+input[type="submit"],
+button[type="submit"],
+.registrar-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 100%);
+  color: var(--blanco);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px 38px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transicion);
+  box-shadow: 0 4px 14px rgba(26,107,60,0.25);
+  margin-top: 8px;
+}
+
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.registrar-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26,107,60,0.30);
+  background: linear-gradient(135deg, #155c33 0%, var(--verde) 100%);
+}
+
+/* ── Mensajes de error ── */
+.error,
+ul.error,
+span.error {
+  background: #fff5f5;
+  border-left: 4px solid #e53e3e;
+  color: #c53030;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  list-style: none;
+}
+
+/* ── Sección tabla ── */
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: var(--verde);
+  margin: 36px 0 16px;
+  padding-top: 28px;
+  border-top: 2px solid var(--verde-suave);
+}
+
+/* ── Contenedor tabla con scroll ── */
+.tabla-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+/* ── Tabla ── */
+table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(26,107,60,0.08);
+}
+
+table thead tr {
+  background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+  color: var(--blanco);
+}
+
+table thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #e8f0eb;
+  transition: background 0.18s;
+}
+
+table tbody tr:nth-child(even) {
+  background: var(--verde-suave);
+}
+
+table tbody tr:hover {
+  background: #d4eddf;
+}
+
+table tbody td {
+  padding: 12px 16px;
+  color: #2d3748;
+}
+
+/* ── Footer ── */
+footer {
+  background: linear-gradient(135deg, var(--verde) 60%, var(--verde-claro));
+  color: rgba(255,255,255,0.75);
+  text-align: center;
+  padding: 28px 16px;
+  margin-top: auto;
+}
+
+footer a {
+  color: var(--dorado-claro);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: var(--transicion);
+}
+
+footer a:hover {
+  color: var(--blanco);
+  text-decoration: underline;
+}
+
+footer h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 0.82rem;
+  margin-top: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  form {
+    margin: 20px 12px;
+    padding: 32px 24px 28px;
+  }
+  h2 { font-size: 1.5rem; }
+  .index-titulo { font-size: 1.8rem; }
+  table { font-size: 0.78rem; }
+  table thead th,
+  table tbody td { padding: 10px 10px; }
+}
